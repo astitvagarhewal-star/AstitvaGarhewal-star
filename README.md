@@ -8,7 +8,7 @@
 **Founder & Builder @ AGVibe Labs** • Exploring AI Agents, Systems & Quant Tools (`Rust` • `Python` • `Arch Linux btw`)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-astitvagarhewal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/astitvagarhewal)
-[![X](https://img.shields.io/badge/X-@Iamnone231414-000000?style=for-the-badge&logo=x&logoColor=white)]([(https://x.com/code_astitva))]
+[![X](https://img.shields.io/badge/X-@Iamnone231414-000000?style=for-the-badge&logo=x&logoColor=white)]((https://x.com/code_astitva))
 [![Live API](https://img.shields.io/badge/Live_Demo-Rust_LLM_Scraper-10B981?style=for-the-badge&logo=rust&logoColor=white)](https://llm-markdown-scraper.onrender.com/)
 
 ---
