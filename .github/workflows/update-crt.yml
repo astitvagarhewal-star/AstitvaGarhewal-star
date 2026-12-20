@@ -1,0 +1,103 @@
+name: Update CRT Card
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch stats and render SVG
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: astitvagarhewal-star
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+
+          user = os.environ["USERNAME"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"bearer {token}",
+              "Content-Type": "application/json",
+              "User-Agent": "crt-card-updater",
+          }
+
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+                totalCount
+                nodes { stargazerCount }
+              }
+              contributionsCollection {
+                totalCommitContributions
+                contributionCalendar {
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"login": user}}).encode(),
+              headers=headers,
+          )
+          data = json.loads(urllib.request.urlopen(req).read())["data"]["user"]
+
+          repos = data["repositories"]["totalCount"]
+          stars = sum(n["stargazerCount"] for n in data["repositories"]["nodes"])
+          commits = data["contributionsCollection"]["totalCommitContributions"]
+
+          days = [
+              d for w in data["contributionsCollection"]["contributionCalendar"]["weeks"]
+              for d in w["contributionDays"]
+          ]
+          streak = 0
+          for d in reversed(days):
+              if d["contributionCount"] > 0:
+                  streak += 1
+              elif streak == 0:
+                  continue
+              else:
+                  break
+
+          last_7 = sum(d["contributionCount"] for d in days[-7:])
+          velocity = min(100, int((last_7 / 20) * 100)) if last_7 else 0
+          updated = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+
+          svg = open("assets/crt-card.template.svg").read()
+          for k, v in {
+              "{{COMMITS}}": str(commits),
+              "{{REPOS}}": str(repos),
+              "{{STARS}}": str(stars),
+              "{{STREAK}}": str(streak),
+              "{{VELOCITY}}": str(velocity),
+              "{{UPDATED_AT}}": updated,
+          }.items():
+              svg = svg.replace(k, v)
+
+          open("assets/crt-card.svg", "w").write(svg)
+          PY
+
+      - name: Commit updated card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/crt-card.svg
+          git diff --cached --quiet || git commit -m "chore: update crt telemetry"
+          git push
