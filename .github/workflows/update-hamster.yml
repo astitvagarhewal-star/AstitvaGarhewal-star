@@ -1,0 +1,29 @@
+name: Update Tiny Hamster
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild hamster card
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: AstitvaGarhewal-star
+        run: python3 scripts/build_hamster.py
+
+      - name: Commit updated card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/hamster.svg
+          git diff --cached --quiet || git commit -m "chore: update tiny hamster"
+          git push

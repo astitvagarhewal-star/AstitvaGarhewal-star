@@ -1,5 +1,5 @@
-<img src="./assets/crt-card.svg" alt="Astitva Garhewal" width="780" />
+<img src="./assets/hamster.svg" alt="Tiny Hamster" width="840" />
 
-**shipped lately:** [seam-mcp](https://github.com/astitvagarhewal-star) · [llm-markdown-scraper](https://github.com/astitvagarhewal-star/llm-markdown-scraper) · [Predicto](https://github.com/astitvagarhewal-star/Predicto) · [Fintech-Tools-For-Private-Investors](https://github.com/astitvagarhewal-star/Fintech-Tools-For-Private-Investors)
+**shipped lately:** [llm-markdown-scraper](https://github.com/AstitvaGarhewal-star/llm-markdown-scraper), [Predicto](https://github.com/AstitvaGarhewal-star/Predicto), and [Fintech-Tools](https://github.com/AstitvaGarhewal-star/Fintech-Tools-For-Private-Investors) — Rust, Python & quant tools
 
-**say hi:** [x](https://x.com/code_astitva) · [linkedin](https://www.linkedin.com/in/astitva-garhewal)
+**say hi on:** [x](https://x.com/code_astitva) or [linkedin](https://www.linkedin.com/in/astitvagarhewal)
