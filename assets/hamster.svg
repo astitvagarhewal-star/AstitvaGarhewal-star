@@ -116,10 +116,10 @@
   <text x="576" y="104" class="val mood-sleep">sleepy</text><text x="576" y="104" class="val mood-happy">happy</text>
 
   <text x="446" y="132" class="lbl">FED THIS WEEK</text>
-  <text x="576" y="132" class="val">24 contributions</text>
+  <text x="576" y="132" class="val">25 contributions</text>
 
   <text x="446" y="160" class="lbl">STREAK</text>
-  <text x="576" y="160" class="val">2 days</text>
+  <text x="576" y="160" class="val">3 days</text>
 
   <text x="446" y="188" class="lbl">AGE</text>
   <text x="576" y="188" class="val">305 days</text>
